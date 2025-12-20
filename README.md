@@ -42,17 +42,40 @@
    npm install
    ```
 
-3. Build the TypeScript:
+3. Configure environment (optional):
+   ```bash
+   cp .env.example .env
+   # Edit .env to change PORT if needed (default: 3000)
+   ```
+
+4. Build the TypeScript:
    ```bash
    npm run build
    ```
 
-4. Start the server:
+5. Start the server:
    ```bash
    npm start
    ```
 
-5. Open your browser to `http://localhost:3000`
+6. Open your browser to `http://localhost:3000`
+
+### Production Deployment (VPS)
+
+For production on a VPS with PM2:
+
+```bash
+# Install PM2 globally
+npm install -g pm2
+
+# Build and start
+npm run build
+pm2 start dist/server.js --name whosaidwhat
+
+# Auto-start on reboot
+pm2 startup
+pm2 save
+```
 
 ### Development
 
