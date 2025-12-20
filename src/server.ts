@@ -82,6 +82,12 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '../public/index.html'));
 });
 
-app.listen(PORT, () => {
-  console.log(`🐝 WhoSaidWhat server running at http://localhost:${PORT}`);
-});
+// Only listen when not in Vercel serverless environment
+if (process.env.VERCEL !== '1') {
+  app.listen(PORT, () => {
+    console.log(`🐝 WhoSaidWhat server running at http://localhost:${PORT}`);
+  });
+}
+
+// Export for Vercel
+export default app;
