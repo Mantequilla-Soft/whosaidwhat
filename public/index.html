@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhoSaidWhat - Hive Conversation Search</title>
+  <meta name="description" content="Old messages from the Hive blockchain. Explore old conversations, or find a specific one you vaguely remember.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🐝 WhoSaidWhat</h1>
+      <p class="tagline">Old messages from the Hive blockchain.<br>Explore old conversations, or find a specific one you vaguely remember.</p>
+    </header>
+
+    <!-- Tab Navigation -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('conversation')">💬 Conversation</button>
+      <button class="tab-btn" onclick="switchTab('who-told-me')">🔍 Who Told Me?</button>
+    </div>
+
+    <!-- Conversation Search Panel -->
+    <div id="conversation-panel" class="search-panel">
+      <div class="input-group">
+        <label for="user1">User 1</label>
+        <input type="text" id="user1" placeholder="e.g., meno" value="meno">
+      </div>
+      <div class="input-group">
+        <label for="user2">User 2</label>
+        <input type="text" id="user2" placeholder="e.g., tibfox" value="tibfox">
+      </div>
+      <div class="input-group">
+        <label for="startDate">From Date (optional)</label>
+        <input type="date" id="startDate">
+      </div>
+      <div class="input-group">
+        <label for="endDate">To Date (optional)</label>
+        <input type="date" id="endDate">
+      </div>
+      <div class="input-group">
+        <label for="limit">Max Messages</label>
+        <input type="number" id="limit" value="100" min="1" max="500">
+      </div>
+      <button id="searchBtn" onclick="searchConversation()">
+        🔍 Search Conversation
+      </button>
+    </div>
+
+    <!-- Who Told Me Search Panel -->
+    <div id="who-told-me-panel" class="search-panel hidden">
+      <div class="panel-description">
+        <p>🤔 Search for replies TO you containing specific keywords or phrases.</p>
+        <p class="hint">Example: Find who told you about "PopOS" or "try Hive"</p>
+      </div>
+      <div class="input-group">
+        <label for="wtm-username">Your Username</label>
+        <input type="text" id="wtm-username" placeholder="e.g., meno" value="meno">
+      </div>
+      <div class="input-group full-width">
+        <label for="wtm-keyword">Keywords or Phrase</label>
+        <input type="text" id="wtm-keyword" placeholder="e.g., PopOS, try Linux, etc.">
+      </div>
+      <div class="input-group">
+        <label for="wtm-startDate">From Date (optional)</label>
+        <input type="date" id="wtm-startDate">
+      </div>
+      <div class="input-group">
+        <label for="wtm-endDate">To Date (optional)</label>
+        <input type="date" id="wtm-endDate">
+      </div>
+      <div class="input-group">
+        <label for="wtm-limit">Max Results</label>
+        <input type="number" id="wtm-limit" value="50" min="1" max="500">
+      </div>
+      <button id="wtmSearchBtn" onclick="searchWhoToldMe()">
+        🔍 Search Replies
+      </button>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Fetching conversations from the Hive blockchain...</p>
+    </div>
+
+    <div id="results" class="results hidden">
+      <div class="results-header">
+        <h2>Conversation between <span id="userNames"></span></h2>
+        <p id="messageCount"></p>
+      </div>
+      <div id="chatContainer" class="chat-container"></div>
+      <div id="paginationControls" class="pagination-controls hidden">
+        <button id="loadMoreBtn" onclick="loadMoreMessages()">
+          📜 Load Older Messages
+        </button>
+        <div id="loadingMore" class="loading-more hidden">
+          <div class="spinner-small"></div>
+          <span>Loading more...</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="error" class="error hidden"></div>
+  </div>
+
+  <footer class="site-footer">
+    <p>Made with ❤️ by <a href="https://peakd.com/@meno" target="_blank">@meno</a></p>
+    <p>If you appreciate this tool, please consider voting for 
+      <a href="https://peakd.com/me/witnesses" target="_blank">@snapie</a> as a Hive Witness.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
