@@ -1,18 +1,22 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { Pool } from 'pg';
+import { Client } from 'pg';
 
-// Create PostgreSQL connection pool for HafSQL
-const pool = new Pool({
-  host: 'hafsql-sql.mahdiyari.info',
-  port: 5432,
-  database: 'haf_block_log',
-  user: 'hafsql_public',
-  password: '',
-  ssl: { rejectUnauthorized: false },
-  connectionTimeoutMillis: 30000,
-  query_timeout: 60000,
-  statement_timeout: 60000,
-});
+// Create a new client for each request (serverless-friendly)
+async function getClient(): Promise<Client> {
+  const client = new Client({
+    host: 'hafsql-sql.mahdiyari.info',
+    port: 5432,
+    database: 'haf_block_log',
+    user: 'hafsql_public',
+    password: '',
+    ssl: { rejectUnauthorized: false },
+    connectionTimeoutMillis: 10000,
+    query_timeout: 30000,
+    statement_timeout: 30000,
+  });
+  await client.connect();
+  return client;
+}
 
 interface Comment {
   author: string;
@@ -24,17 +28,24 @@ interface Comment {
   created: string;
 }
 
-async function queryWithRetry(queryText: string, params: any[], maxRetries = 3): Promise<any> {
+async function queryWithRetry(queryText: string, params: any[], maxRetries = 2): Promise<any> {
+  let lastError: any;
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    const client = await getClient();
     try {
-      const result = await pool.query(queryText, params);
+      const result = await client.query(queryText, params);
+      await client.end();
       return result;
     } catch (error: any) {
       console.error(`Query attempt ${attempt} failed:`, error.message);
-      if (attempt === maxRetries) throw error;
-      await new Promise(resolve => setTimeout(resolve, 1000 * attempt));
+      lastError = error;
+      try { await client.end(); } catch (e) {}
+      if (attempt < maxRetries) {
+        await new Promise(resolve => setTimeout(resolve, 500 * attempt));
+      }
     }
   }
+  throw lastError;
 }
 
 async function getConversation(
