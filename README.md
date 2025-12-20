@@ -33,7 +33,7 @@
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/meno/whosaidwhat.git
+   git clone https://github.com/menobass/whosaidwhat.git
    cd whosaidwhat
    ```
 
